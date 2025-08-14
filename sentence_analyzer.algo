@@ -1,0 +1,35 @@
+ALGORITHM sentence_analyzer
+VAR
+    char_counter : INTEGER := 0;
+    word_counter : INTEGER := 1;
+    vowel_counter : INTEGER := 0;
+    current_char : CHARACTER;
+
+BEGIN
+    Write("Enter a sentence ending with a period: ");
+    
+    REPEAT
+        Read(current_char);
+        char_counter := char_counter + 1;
+        
+        // Check if current character is a space (indicates new word)
+        IF (current_char = ' ') THEN
+            word_counter := word_counter + 1;
+        END_IF;
+        
+        // Check if current character is a vowel
+        IF (current_char = 'a' OR current_char = 'e' OR current_char = 'i' OR 
+            current_char = 'o' OR current_char = 'u' OR current_char = 'A' OR 
+            current_char = 'E' OR current_char = 'I' OR current_char = 'O' OR 
+            current_char = 'U') THEN
+            vowel_counter := vowel_counter + 1;
+        END_IF;
+        
+    UNTIL (current_char = '.');
+    
+    // Display results
+    Write("Sentence length (characters): ", char_counter);
+    Write("Number of words: ", word_counter);
+    Write("Number of vowels: ", vowel_counter);
+    
+END
